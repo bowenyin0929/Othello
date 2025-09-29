@@ -9,10 +9,10 @@ import java.util.Random;
  * you statistics about the game, such as how many tokens P1 has and how many
  * tokens P2 has. It knows who the winner of the game is, and when the game is
  * over.
- * 
+ *
  * See the following for a short, simple introduction.
  * https://www.youtube.com/watch?v=Ol3Id7xYsY4
- * 
+ *
  * @author arnold
  *
  */
@@ -21,70 +21,106 @@ public class Othello {
 	private char whosTurn = OthelloBoard.P1; // P1 moves first!
 	private int numMoves = 0;
 
+    private final OthelloBoard board = new OthelloBoard(DIMENSION);
 	/**
 	 * return P1,P2 or EMPTY depending on who moves next.
-	 * 
+	 *
 	 * @return P1, P2 or EMPTY
 	 */
+    private char computeNextTurn(char currentTurn){
+        char availability = board.hasMove();
+        if (availability == OthelloBoard.BOTH) {
+            return this.whosTurn;
+        } else if (availability == OthelloBoard.P1) {
+            return OthelloBoard.P1;
+        } else if (availability == OthelloBoard.P2) {
+            return OthelloBoard.P2;
+        } else {
+            return OthelloBoard.EMPTY;
+        }
+    }
 	public char getWhosTurn() {
-		return ' ';
+		return computeNextTurn(this.whosTurn);
 	}
 
 	/**
 	 * Attempt to make a move for P1 or P2 (depending on whos turn it is) at
 	 * position row, col. A side effect of this method is modification of whos turn
 	 * and the move count.
-	 * 
+	 *
 	 * @param row
 	 * @param col
 	 * @return whether the move was successfully made.
 	 */
+
 	public boolean move(int row, int col) {
-		return true;
+		char current = getWhosTurn();
+        if (current != OthelloBoard.P1 && current != OthelloBoard.P2) {
+            return false;
+        }
+        if (!board.move(row, col, current)){
+            return false;
+        }
+        this.numMoves+=1;
+        this.whosTurn = computeNextTurn(current);
+        return true;
 	}
 
 	/**
-	 * 
+	 *
 	 * @param player P1 or P2
 	 * @return the number of tokens for player on the board
 	 */
 	public int getCount(char player) {
-		return 0;
+		return board.getCount(player);
 	}
 
 	/**
 	 * Returns the winner of the game.
-	 * 
+	 *
 	 * @return P1, P2 or EMPTY for no winner, or the game is not finished.
 	 */
 	public char getWinner() {
-		return OthelloBoard.EMPTY;
+        if (!isGameOver()){
+            return OthelloBoard.EMPTY;
+        }
+        int c1 = board.getCount(OthelloBoard.P1);
+        int c2 = board.getCount(OthelloBoard.P2);
+
+        if (c1 > c2) {
+            return OthelloBoard.P1;
+        } else if (c2 > c1) {
+            return OthelloBoard.P2;
+        } else {
+            return OthelloBoard.EMPTY; // tie
+        }
 	}
 
 	/**
-	 * 
+	 *
 	 * @return whether the game is over (no player can move next)
 	 */
 	public boolean isGameOver() {
-		return true;
+
+        return board.hasMove() == OthelloBoard.EMPTY;
 	}
 
 	/**
-	 * 
+	 *
 	 * @return a string representation of the board.
 	 */
 	public String getBoardString() {
-		return "";
+		return board.toString();
 	}
 
 	/**
 	 * run this to test the current class. We play a completely random game. DO NOT
 	 * MODIFY THIS!! See the assignment page for sample outputs from this.
-	 * 
+	 *
 	 * @param args
 	 */
 	public static void main(String[] args) {
-		
+
 		Random rand = new Random();
 
 		Othello o = new Othello();

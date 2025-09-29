@@ -7,14 +7,14 @@ package ca.utoronto.utm.assignment1.othello;
  * given coordinates are on the board, whether either of the players have a move
  * somewhere on the board, what happens when a player makes a move at a specific
  * location (the opposite players tokens are flipped).
- * 
+ *
  * Othello makes use of the OthelloBoard.
- * 
+ *
  * @author arnold
  *
  */
 public class OthelloBoard {
-	
+
 	public static final char EMPTY = ' ', P1 = 'X', P2 = 'O', BOTH = 'B';
 	private int dim = 8;
 	private char[][] board;
@@ -37,33 +37,48 @@ public class OthelloBoard {
 	}
 
 	/**
-	 * 
+	 *
 	 * @param player either P1 or P2
 	 * @return P2 or P1, the opposite of player
 	 */
 	public static char otherPlayer(char player) {
-		return EMPTY;
+            if (player == P1){
+                return P2;
+            }
+            if (player == P2){
+                return P1;
+            }
+
+            return EMPTY;
 	}
 
 	/**
-	 * 
+	 *
 	 * @param row starting row, in {0,...,dim-1} (typically {0,...,7})
 	 * @param col starting col, in {0,...,dim-1} (typically {0,...,7})
 	 * @return P1,P2 or EMPTY, EMPTY is returned for an invalid (row,col)
 	 */
 	public char get(int row, int col) {
-		return EMPTY;
+        if (validCoordinate(row, col)) {
+            return this.board[row][col];
+        } else {
+            return EMPTY;
+        }
 	}
 
 	/**
-	 * 
+	 *
 	 * @param row starting row, in {0,...,dim-1} (typically {0,...,7})
 	 * @param col starting col, in {0,...,dim-1} (typically {0,...,7})
 	 * @return whether (row,col) is a position on the board. Example: (6,12) is not
 	 *         a position on the board.
 	 */
 	private boolean validCoordinate(int row, int col) {
-		return true;
+		if (row >= 0 && row < this.dim && col >= 0 && col < this.dim) {
+            return true;
+        }else {
+            return false;
+        }
 	}
 
 	/**
@@ -75,7 +90,7 @@ public class OthelloBoard {
 	 * alternation(row,col,drow,dcol)==P1, then placing P1 right before (row,col),
 	 * assuming that square is EMPTY, is a valid move, resulting in a collection of
 	 * P2 being flipped.
-	 * 
+	 *
 	 * @param row  starting row, in {0,...,dim-1} (typically {0,...,7})
 	 * @param col  starting col, in {0,...,dim-1} (typically {0,...,7})
 	 * @param drow the row direction, in {-1,0,1}
@@ -85,14 +100,40 @@ public class OthelloBoard {
 	 *         alternation
 	 */
 	private char alternation(int row, int col, int drow, int dcol) {
-		return EMPTY;
+		if (drow == 0 && dcol == 0) {
+            return EMPTY;
+        }
+        if (!validCoordinate(row, col)) {
+            return EMPTY;
+        }
+        char start = this.board[row][col];
+        if (start != P1&& start != P2){
+            return EMPTY;
+        }
+        int r = row + drow;
+        int c = col + dcol;
+        while (validCoordinate(r, c) && this.board[r][c] == start) {
+            r += drow;
+            c += dcol;
+        }
+        if (!validCoordinate(r, c)) {
+            return EMPTY;
+        }
+        char next = this.board[r][c];
+        if (next == EMPTY){
+            return EMPTY;
+        }
+        if (next == otherPlayer(start)) {
+            return next;
+        }
+        return EMPTY;
 	}
 
 	/**
 	 * flip all other player tokens to player, starting at (row,col) in direction
 	 * (drow, dcol). Example: If (drow,dcol)=(0,1) and player==O then XXXO will
 	 * result in a flip to OOOO
-	 * 
+	 *
 	 * @param row    starting row, in {0,...,dim-1} (typically {0,...,7})
 	 * @param col    starting col, in {0,...,dim-1} (typically {0,...,7})
 	 * @param drow   the row direction, in {-1,0,1}
@@ -104,12 +145,50 @@ public class OthelloBoard {
 	 *         board is reached before seeing a player token.
 	 */
 	private int flip(int row, int col, int drow, int dcol, char player) {
-		return -1;
+		if (drow == 0 && dcol == 0) {
+            return -1;
+        }
+        if (!validCoordinate(row, col)) {
+            return -1;
+        }
+        char opp = otherPlayer(player);
+        int r = row;
+        int c = col;
+        if(!validCoordinate(r, c)){
+            return -1;
+        }
+        if(this.board[r][c] !=opp){
+            return -1;
+        }
+        int steps = 0;
+        while (validCoordinate(r, c) && this.board[r][c] == opp) {
+            c += dcol;
+            r += drow;
+            steps++;
+        }
+        if (!validCoordinate(r, c)) {
+            return -1;
+        }
+        if (this.board[r][c] == EMPTY) {
+            return -1;
+        }
+        int flipped = 0;
+        int fr = row;
+        int fc = col;
+        for (int i = 0; i < steps; i++) {
+            if (this.board[fr][fc] == opp){
+                this.board[fr][fc] = player;
+                flipped++;
+            }
+            fr += drow;
+            fc += dcol;
+        }
+        return flipped;
 	}
 
 	/**
 	 * Return which player has a move (row,col) in direction (drow,dcol).
-	 * 
+	 *
 	 * @param row  starting row, in {0,...,dim-1} (typically {0,...,7})
 	 * @param col  starting col, in {0,...,dim-1} (typically {0,...,7})
 	 * @param drow the row direction, in {-1,0,1}
@@ -117,23 +196,74 @@ public class OthelloBoard {
 	 * @return P1,P2,EMPTY
 	 */
 	private char hasMove(int row, int col, int drow, int dcol) {
-		return EMPTY;
+		if (drow == 0 && dcol == 0) {
+            return EMPTY;
+        }
+        if (!validCoordinate(row, col)) {
+            return EMPTY;
+        }
+        if (this.board[row][col] != EMPTY) {
+            return EMPTY;
+        }
+        int nr = row + drow;
+        int nc = col + dcol;
+        if (!validCoordinate(nr, nc)) {
+            return EMPTY;
+        }
+        char endPlayer = alternation(nr, nc, drow, dcol);
+        if (endPlayer == P1) {
+            return P1;
+        }
+        if (endPlayer == P2) {
+            return P2;
+        }
+        return EMPTY;
 	}
 
 	/**
-	 * 
+	 *
 	 * @return whether P1,P2 or BOTH have a move somewhere on the board, EMPTY if
 	 *         neither do.
 	 */
 	public char hasMove() {
-		return EMPTY;
+		boolean p1Has = false;
+        boolean p2Has = false;
+        for (int row = 0; row < this.dim; row++) {
+            for (int col = 0; col < this.dim; col++) {
+                if (this.board[row][col] == EMPTY) {
+                    for (int drow = -1; drow <= 1; drow++) {
+                        for (int dcol = -1; dcol <= 1; dcol++) {
+                            if (drow == 0 && dcol == 0) {
+                                continue;
+                            }
+                            char h = hasMove(row, col, drow, dcol);
+                            if (h == P1){
+                                p1Has = true;
+                            } else if (h == P2){
+                                p2Has = true;
+                            }
+                            if (p1Has && p2Has) {
+                                return BOTH;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (p1Has) {
+            return P1;
+        }
+        if (p2Has) {
+            return P2;
+        }
+        return EMPTY;
 	}
 
 	/**
 	 * Make a move for player at position (row,col) according to Othello rules,
 	 * making appropriate modifications to the board. Nothing is changed if this is
 	 * not a valid move.
-	 * 
+	 *
 	 * @param row    starting row, in {0,...,dim-1} (typically {0,...,7})
 	 * @param col    starting col, in {0,...,dim-1} (typically {0,...,7})
 	 * @param player P1 or P2
@@ -143,17 +273,58 @@ public class OthelloBoard {
 		// HINT: Use some of the above helper methods to get this methods
 		// job done!!
 
-		return true;
+        if (!validCoordinate(row, col)) {
+            return false;
+        }
+        if (this.board[row][col] != EMPTY) {
+            return false;
+        }
+        if (player != P1 && player != P2) {
+            return false;
+        }
+        int totalFlipped = 0;
+
+        for (int drow = -1; drow <= 1; drow++) {
+            for (int dcol = -1; dcol <= 1; dcol++) {
+                if (drow == 0 && dcol == 0) {
+                    continue;
+                }
+
+                int nr = row + drow;
+                int nc = col + dcol;
+
+                if (!validCoordinate(nr, nc)) {
+                    continue;
+                }
+                int flipped = flip(nr, nc, drow, dcol, player);
+                if (flipped > 0) {
+                    totalFlipped += flipped;
+                }
+            }
+        }
+
+        if (totalFlipped > 0) {
+            this.board[row][col] = player;
+            return true;
+        }
+        return false;
 	}
 
 	/**
-	 * 
+	 *
 	 * @param player P1 or P2
 	 * @return the number of tokens on the board for player
 	 */
 	public int getCount(char player) {
-		int count = 0;
-		return count;
+        int count = 0;
+        for (int row = 0; row < this.dim; row++) {
+            for (int col = 0; col < this.dim; col++) {
+                if (this.board[row][col] == player) {
+                    count++;
+                }
+            }
+        }
+        return count;
 	}
 
 	/**
@@ -200,11 +371,11 @@ public class OthelloBoard {
 
 	/**
 	 * A quick test of OthelloBoard. Output is on assignment page.
-	 * 
+	 *
 	 * @param args
 	 */
 	public static void main(String[] args) {
-		
+
 		OthelloBoard ob = new OthelloBoard(8);
 		System.out.println(ob.toString());
 		System.out.println("getCount(P1)=" + ob.getCount(P1));

@@ -25,9 +25,10 @@ Using Math to argue: Games N(Number of trials) - 10,000, P1 Wins = 0.4595 = 4595
 Analyze No Ties Considered: N'(Number of trials without considering ties) = 4595 + 5005 = 9600
                             p = (5005)/(9600) = 0.52135
                       (1 - p) = 0.47865
-                      Using a 95% two sided Confidence Interval z = 1.645
+                      Using a 90% two sided Confidence Interval z = 1.645, where the tail probability of the distribution is 0.05 for each
+                      giving us the value z = 1.645, this can be found on the normal distribution chart.
                       Standard Error = sqrt(p(1-p)) = sqrt(0.52135*(0.47865/9600)) = 0.00510
-                      we know the confidence interval lower bound is p+ (Z * SE), and Upper bound is Z+SE
+                      we know the confidence interval lower bound is p - (Z * SE), and Upper bound is Z+SE
                       thus we have [0.51296, 0.52974]
  Conclusion: From N = 9600 non tied games, p = 0.52135 for P2. The 90% two sided Confidence interval shows
              we are 90% confident that the probability does not fall between the interval, therefore we reject H0: = 0.5.

@@ -1,21 +1,40 @@
 RandomVSRandom Report
 
 1) What is your conclusion, does the first or
-second player have some advantage, at least for a random strategy? 
+second player have some advantage, at least for a random strategy?
+The second player have more advantages
 
 2) Watch https://www.youtube.com/watch?v=Iq9DzN6mvYA
 
 3) Briefly write your thoughts on the above video below:
+    The video shows how to many difficult questions can be solved easily using lines of codes, and how to clearly
+    set up a null Hypothesis and alternative. For a old classic distribution question we can easily use
+    lines of code to compute, for a question requiring many steps where usually throughout the solving process we
+    tend to even lose track of the question, we can also easily solve using codes.The benefit of using
+    codes to solve question is also taking advantage of using for loops for large sample trials, where
+    to avoid being tricked.
+4) H0 is Null Hypothesis
 
-4) H0 is 
-
-5) Ha is 
+5) Ha is  Alternative Hypothesis
 
 6) Choose one of the following and delete the other:
-   My experimental results support H0, so they do not support Ha
-   My experimental results do not support H0, so they support Ha
+   -> My experimental results do not support H0, so they support Ha
 
 7) As in the video, use either math or code (add a Java Class) to argue for or against H0
+Using Math to argue: Games N - 10,000, P1 Wins = 0.4595 = 4595, P2 Wins = 0.5005 = 5005, Ties = 400 ties
+Analyze No Ties Considered: N' = 4595 + 5005 = 9600
+                            p = (5005)/(9600) = 0.52135
+                      (1 - p) = 0.47865
+                      Using a 95% two sided Confidence Interval z = 1.645
+                      Standard Error = sqrt(p(1-p)) = sqrt(0.52135*(0.47865/9600)) = 0.00510
+                      we know the confidence interval lower bound is p+ (Z * SE), and Upper bound is Z+SE
+                      thus we have [0.51296, 0.52974]
+ Conclusion: From N = 9600 non tied games, p = 0.52135 for P2. The 90% two sided Confidence interval shows
+             we are 90% confident that the probability does not fall between the interval, therefore we reject H0: = 0.5.
+             This supports Ha: the second players true win probability exceeds 0.5. The advantage is for player 2.
+
+
+
 
 References: 
 https://www.thoughtco.com/null-hypothesis-vs-alternative-hypothesis-3126413

@@ -31,10 +31,13 @@ public class OthelloControllerHumanVSHuman {
 			Move move = null;
 			char whosTurn = othello.getWhosTurn();
 
-			if (whosTurn == OthelloBoard.P1)
-				move = player1.getMove();
-			if (whosTurn == OthelloBoard.P2)
-				move = player2.getMove();
+            if (whosTurn == OthelloBoard.P1) {
+                move = player1.getMove();
+            } else if (whosTurn == OthelloBoard.P2) {
+                move = player2.getMove();
+            } else {
+                move = null;
+            }
 
 			this.reportMove(whosTurn, move);
 			othello.move(move.getRow(), move.getCol());

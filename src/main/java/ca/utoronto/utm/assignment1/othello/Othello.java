@@ -16,6 +16,7 @@ import java.util.Random;
  * @author arnold
  *
  */
+
 public class Othello {
 	public static final int DIMENSION = 8; // This is an 8x8 game
 	private char whosTurn = OthelloBoard.P1; // P1 moves first!
@@ -28,9 +29,9 @@ public class Othello {
 	 * @return P1, P2 or EMPTY
 	 */
     private char computeNextTurn(char currentTurn){
-        char availability = board.hasMove();
+        char availability = board.hasMove(); // returns OthelloBoard.BOTH/P1/P2/EMPTY
         if (availability == OthelloBoard.BOTH) {
-            return this.whosTurn;
+            return OthelloBoard.otherPlayer(currentTurn);
         } else if (availability == OthelloBoard.P1) {
             return OthelloBoard.P1;
         } else if (availability == OthelloBoard.P2) {
@@ -40,7 +41,7 @@ public class Othello {
         }
     }
 	public char getWhosTurn() {
-		return computeNextTurn(this.whosTurn);
+		return this.whosTurn;
 	}
 
 	/**
@@ -81,19 +82,18 @@ public class Othello {
 	 * @return P1, P2 or EMPTY for no winner, or the game is not finished.
 	 */
 	public char getWinner() {
-        if (!isGameOver()){
+        if (!isGameOver()) {
             return OthelloBoard.EMPTY;
         }
-        int c1 = board.getCount(OthelloBoard.P1);
-        int c2 = board.getCount(OthelloBoard.P2);
-
-        if (c1 > c2) {
+        int x = board.getCount(OthelloBoard.P1);
+        int o = board.getCount(OthelloBoard.P2);
+        if (x > o){
             return OthelloBoard.P1;
-        } else if (c2 > c1) {
-            return OthelloBoard.P2;
-        } else {
-            return OthelloBoard.EMPTY; // tie
         }
+        if (o > x) {
+            return OthelloBoard.P2;
+        }
+        return OthelloBoard.EMPTY;
 	}
 
 	/**
@@ -119,21 +119,19 @@ public class Othello {
 	 *
 	 * @param args
 	 */
-	public static void main(String[] args) {
-
-		Random rand = new Random();
-
-		Othello o = new Othello();
-		System.out.println(o.getBoardString());
-		while (!o.isGameOver()) {
-			int row = rand.nextInt(8);
-			int col = rand.nextInt(8);
-
-			if (o.move(row, col)) {
-				System.out.println("makes move (" + row + "," + col + ")");
-				System.out.println(o.getBoardString() + o.getWhosTurn() + " moves next");
-			}
-		}
-
-	}
+    OthelloBoard getBoard() {
+        return this.board;
+    }
+    public static void main(String[] args) {
+        Random rand = new Random();
+        Othello o = new Othello();
+        System.out.println(o.getBoardString());
+        while (!o.isGameOver()) {
+            int row = rand.nextInt(8), col = rand.nextInt(8);
+            if (o.move(row, col)) {
+                System.out.println("makes move (" + row + "," + col + ")");
+                System.out.println(o.getBoardString() + o.getWhosTurn() + " moves next");
+            }
+        }
+    }
 }

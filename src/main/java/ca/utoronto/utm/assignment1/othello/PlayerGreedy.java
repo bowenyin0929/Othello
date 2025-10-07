@@ -20,9 +20,78 @@ package ca.utoronto.utm.assignment1.othello;
  * @author arnold
  *
  */
-
 public class PlayerGreedy {
+    private final OthelloBoard board;
+    private final char player;
+
+    public PlayerGreedy(OthelloBoard board, char player) {
+        this.board = board;
+        this.player = player;
+    }
 	public Move getMove() {
-		return null;
+
+        int dim = board.getDimension();
+        int bestFlips = -1;   // -1 means "no legal move yet"
+        int bestRow = -1;
+        int bestCol = -1;
+
+        for (int r = 0; r < dim; r++) {
+            for (int c = 0; c < dim; c++) {
+                int flips = flipsIfMove(r, c, player);
+                if (flips > bestFlips) {
+                    bestFlips = flips;
+                    bestRow = r;
+                    bestCol = c;
+                } else if (flips == bestFlips && flips > 0) {
+                    // tie-breaker: smaller row, then smaller column
+                    if (r < bestRow || (r == bestRow && c < bestCol)) {
+                        bestRow = r;
+                        bestCol = c;
+                    }
+                }
+            }
+        }
+
+        if (bestFlips <= 0) {
+            return null; // no legal moves for this player
+        }
+        return new Move(bestRow, bestCol);
 	}
+    private int flipsIfMove(int row, int col, char player) {
+        if (board.get(row, col) != OthelloBoard.EMPTY) {
+            return 0; // already occupied
+        }
+        if (player != OthelloBoard.P1 && player != OthelloBoard.P2) {
+            return 0;
+        }
+
+        int total = 0;
+        char opp = OthelloBoard.otherPlayer(player);
+
+        for (int drow = -1; drow <= 1; drow++) {
+            for (int dcol = -1; dcol <= 1; dcol++) {
+                if (drow == 0 && dcol == 0) continue;
+
+                int nr = row + drow;
+                int nc = col + dcol;
+
+                // First neighbor must be opponent to start a capture line
+                if (board.get(nr, nc) != opp) continue;
+
+                int count = 0;
+                // Walk through opponent run
+                while (board.get(nr, nc) == opp) {
+                    nr += drow;
+                    nc += dcol;
+                    count += 1;
+                }
+
+                // Legal only if the run is capped by our own piece
+                if (board.get(nr, nc) == player) {
+                    total += count;
+                }
+            }
+        }
+        return total; // 0 means not a legal move
+    }
 }

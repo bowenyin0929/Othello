@@ -21,8 +21,8 @@ The second player have more advantages
    -> My experimental results do not support H0, so they support Ha
 
 7) As in the video, use either math or code (add a Java Class) to argue for or against H0
-Using Math to argue: Games N - 10,000, P1 Wins = 0.4595 = 4595, P2 Wins = 0.5005 = 5005, Ties = 400 ties
-Analyze No Ties Considered: N' = 4595 + 5005 = 9600
+Using Math to argue: Games N(Number of trials) - 10,000, P1 Wins = 0.4595 = 4595, P2 Wins = 0.5005 = 5005, Ties = 400 ties
+Analyze No Ties Considered: N'(Number of trials without considering ties) = 4595 + 5005 = 9600
                             p = (5005)/(9600) = 0.52135
                       (1 - p) = 0.47865
                       Using a 95% two sided Confidence Interval z = 1.645

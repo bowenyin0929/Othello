@@ -36,6 +36,5 @@ Analyze No Ties Considered: N'(Number of trials without considering ties) = 4595
 
 
 
-
 References: 
 https://www.thoughtco.com/null-hypothesis-vs-alternative-hypothesis-3126413
